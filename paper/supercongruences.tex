@@ -1,4 +1,5 @@
 \documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
 \usepackage[letterpaper,left=1.02in,right=1.02in,top=1.02in,bottom=1.02in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
@@ -23,7 +24,7 @@ pdfsubject={Prime-power divisibility of primitive cycle counts by return-differe
 \setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
-\newcommand{\topic}[2]{\par{\color{accent}\small\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\topic}[2]{\par\pdfbookmark[0]{#2}{sec\thepage}{\color{accent}\small\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{4pt}}
 \newcommand{\sub}[1]{\par\vspace{4pt}{\color{accent}\sffamily\bfseries #1}\par\nobreak}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\vp}{v_p}
@@ -40,6 +41,7 @@ pdfsubject={Prime-power divisibility of primitive cycle counts by return-differe
 \begin{document}
 \color{ink}
 \thispagestyle{first}
+\pdfbookmark[0]{The counting question}{sec1}
 {\color{accent}\sffamily\small\bfseries RESEARCH DRAFT\quad / \quad NUMBER THEORY}\par
 \vspace{6pt}
 {\fontsize{27}{31}\selectfont Supercongruences in rational\\[2pt]Collatz dynamics\par}
@@ -49,7 +51,7 @@ pdfsubject={Prime-power divisibility of primitive cycle counts by return-differe
 \textbf{Abstract.}
 For a rational Collatz cycle with parity word of length $n$ and weight $k$, write
 $D=2^n-3^k$. We construct families of positive primitive cycles by prescribing
-visits to residues modulo $p^h$. At scale $p^r$, the number of cycles with
+visits to an auxiliary graph of residues modulo $p^h$. At scale $p^r$, the number of cycles with
 $\vp(D)=h+j$ is divisible by $p^{2r}$ for $j=0$ and by $p^{3r-j-1}$ for
 $1\le j<r$. When $j=0$, the entire $p$-part of $D$ cancels in the return
 fraction, yet each individual weight contributes a unit modulo $p$.
@@ -92,7 +94,7 @@ weights. It places no requirement that $q=1$ and gives no exclusion of
 integer cycles.
 
 An equivalent formulation compares rooted walk counts at consecutive
-scales. For a fixed distance $d$ from the top valuation, the difference
+scales. For fixed $d=r-j$ and $r>d$, the difference
 gains $d-1$ powers of $p$ beyond the cubic modulus $p^{3r}$.
 Equation (6) makes this supercongruence precise.
 
@@ -342,7 +344,7 @@ For $p\mid x$ this gives $H_k(x)\in(x/p)\Z_p$. More precisely,
 \[
  H_2(x),H_3(x)\in x\Z_p,\qquad H_1(x)\in x^2\Z_p.
 \]
-For $H_2$ multiply the unit residues by 2, and for $H_3$ negate them.
+In each complete block modulo $p^{\vp(x)}$, multiply the unit residues by 2 for $H_2$ and negate them for $H_3$.
 For $H_1$ pair the terms at $i$ and $x-i$ to obtain
 $2H_1(x)\equiv-xH_2(x)\bmod x^2$.
 
@@ -429,7 +431,7 @@ Inserting (5) with $f(w/u)\equiv\eps+wf'(0)/u\bmod w^2$ yields
  \bigl(-\eps\ell g(u)+wA(u)\bigr)\pmod {w^2}, \tag{10}
 \end{equation}
 where $A=-\eps D_1/2-\ell g(f'(0)/u+\eps D_2)$.
-All these functions are integral and 1-Lipschitz on units by Section 6.
+By Section 6 the functions $g,D_1,D_2,A$ are integral and 1-Lipschitz on units.
 In (10) Lemma 3 gives $w^2/p$ for the weighted sum of $g$, and
 (7) with the lemma gives $w/p$ for the weighted sum of $A$.
 Thus $sJw^2/p=p^{3r-j-1}$ divides $S_j$. This proves Theorem 1. \hfill$\square$
@@ -586,6 +588,9 @@ Its tests also count walks by a separate state recurrence for $M=5$,
 compare against a literal step recurrence on small inputs, and
 construct parity words to check rational returns. These calculations
 are checks on the formulas. No finite enumeration is used in the proof.
+
+\href{https://github.com/rbajaj5/supercongruences-in-rational-collatz-dynamics}{Project source and exact checks}.
+This AI-assisted draft has not been externally refereed or formally verified.
 
 \sub{References and provenance}
 \begingroup\small
