@@ -1,0 +1,22 @@
+M=5 m=4 n=255 kmax=141 critical=False
+j  v_p(D)  v_p(count)  lower_bound  leading_digit
+0 1 2 2 1
+v_p(total) = 2
+M=5 m=4 n=1275 kmax=721 critical=False
+j  v_p(D)  v_p(count)  lower_bound  leading_digit
+0 1 4 4 2
+1 2 4 4 4
+v_p(total) = 4
+M=5 m=4 n=6375 kmax=3621 critical=False
+j  v_p(D)  v_p(count)  lower_bound  leading_digit
+0 1 6 6 2
+1 2 7 7 4
+2 3 6 6 4
+v_p(total) = 6
+M=5 m=4 n=31875 kmax=18121 critical=False
+j  v_p(D)  v_p(count)  lower_bound  leading_digit
+0 1 8 8 2
+1 2 10 10 4
+2 3 9 9 4
+3 4 8 8 4
+v_p(total) = 8

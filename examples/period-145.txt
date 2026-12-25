@@ -1,0 +1,9 @@
+M=5 m=4 n=145 kmax=91 critical=True
+t  k  primitive_cycles
+1 79 316316
+2 83 1811628
+3 87 743232
+4 91 18424
+j  v_p(D)  v_p(count)  lower_bound  leading_digit
+0 1 2 2 4
+v_p(total) = 2

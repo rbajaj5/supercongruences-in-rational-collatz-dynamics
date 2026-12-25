@@ -1,0 +1,5 @@
+M=25 m=20 n=10350 kmax=6530 critical=True
+j  v_p(D)  v_p(count)  lower_bound  leading_digit
+0 2 4 4 4
+1 3 4 4 1
+v_p(total) = 6
