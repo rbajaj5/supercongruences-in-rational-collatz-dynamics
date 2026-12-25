@@ -1,0 +1,614 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.02in,bottom=1.02in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{accent}{HTML}{006957}
+\definecolor{ink}{HTML}{182C3B}
+\definecolor{subtle}{HTML}{485E70}
+\definecolor{line}{HTML}{C2D4D3}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Supercongruences in rational Collatz dynamics},
+pdfsubject={Prime-power divisibility of primitive cycle counts by return-difference valuation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\itshape Supercongruences in rational Collatz dynamics}
+\fancyhead[R]{\small\color{accent}\sffamily\bfseries RESEARCH DRAFT}
+\fancyfoot[L]{\small\color{subtle}25 December 2026}
+\fancyfoot[R]{\small\color{accent}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\color{line}\hrule height .5pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\topic}[2]{\par{\color{accent}\small\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{accent}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\unit}{\mathop{\sum\nolimits^{*}}}
+\newcommand{\st}{\mathcal S}
+\newcommand{\smallref}[2]{\par\hangindent=2.05em\noindent\makebox[2.05em][l]{\color{accent}\sffamily[#1]}#2\par}
+\newcommand{\scbase}{https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results}
+\newcommand{\plbase}{https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d}
+\newcommand{\omabase}{https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs}
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+{\color{accent}\sffamily\small\bfseries RESEARCH DRAFT\quad / \quad NUMBER THEORY}\par
+\vspace{6pt}
+{\fontsize{27}{31}\selectfont Supercongruences in rational\\[2pt]Collatz dynamics\par}
+\vspace{4pt}
+{\color{subtle}\large Primitive cycle counts by the valuation of the return difference\par}
+\vspace{6pt}
+\textbf{Abstract.}
+For a rational Collatz cycle with parity word of length $n$ and weight $k$, write
+$D=2^n-3^k$. We construct families of positive primitive cycles by prescribing
+visits to residues modulo $p^h$. At scale $p^r$, the number of cycles with
+$\vp(D)=h+j$ is divisible by $p^{2r}$ for $j=0$ and by $p^{3r-j-1}$ for
+$1\le j<r$. When $j=0$, the entire $p$-part of $D$ cancels in the return
+fraction, yet each individual weight contributes a unit modulo $p$.
+One fixed family at five attains every bound for every $r$.
+The proof combines a directed tree count with two summations by parts
+over $p$-adic unit indices.
+
+\sub{1. The counting question}
+On rationals with odd reduced denominator use the shortcut map
+$T(x)=x/2$ for even numerator and $T(x)=(3x+1)/2$ for odd numerator.
+For a chronological parity word $w=w_0\cdots w_{n-1}$ with $k$ ones, put
+\[
+ N(w)=\sum_{i:w_i=1}2^i3^{\sum_{\ell>i}w_\ell},\qquad
+ D(w)=2^n-3^k,\qquad q(w)=\frac{|D(w)|}{\gcd(D(w),N(w))}.
+\]
+The standard correspondence [1] gives a periodic start $N/D$ with
+these parities. Indeed the composed branch is $(3^kx+N)/2^n$ and rotation
+by one place gives $2N(\mathrm{rot}\,w)=3^{w_0}N(w)+w_0D$.
+A word that is not a proper power gives least period $n$. We count
+such words up to rotation, so each rational cycle appears once.
+
+Consider the residue graph modulo five, with the same two branches
+interpreted by modular inversion. Require even steps at 2 and exactly
+$(50,5,5,5,80)$ departures at residues $0,1,2,3,4$. Equation (3) gives the counts.
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{rrrrr}
+\toprule
+Odd steps $k$ &79&83&87&91\\
+\midrule
+Primitive cycles &316,316&1,811,628&743,232&18,424\\
+Count modulo five &1&3&2&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each return fraction loses its factor of five. The four counts sum to
+$2{,}889{,}600$, divisible by 25 but not by 125. The last weight equals
+$\lfloor145\log_3 2\rfloor$. The congruence concerns the sum across
+weights. It places no requirement that $q=1$ and gives no exclusion of
+integer cycles.
+
+An equivalent formulation compares rooted walk counts at consecutive
+scales. For a fixed distance $d$ from the top valuation, the difference
+gains $d-1$ powers of $p$ beyond the cubic modulus $p^{3r}$.
+Equation (6) makes this supercongruence precise.
+
+\newpage
+\topic{2 \quad THE FAMILY}{A separate bound for each valuation}
+Fix $p\ge5$ prime and $h,r\ge1$. Put $M=p^h$, $s=p^r$ and
+\[
+ H=\langle3\rangle\subset(\Z/M\Z)^\times,\qquad m=|H|,\qquad
+ F=\{x\bmod M:2x+1\in H\}.
+\]
+Assume $m$ is even, $\vp(3^m-1)=h$, and every orbit of doubling modulo
+$M$ meets $F$. The first two conditions hold at every power of 5 or 7,
+since 3 has order $p-1$ modulo these primes and $\vp(3^{p-1}-1)=1$.
+In both cases $H$ is the full unit group. Every excluded $x$ satisfies
+$2x\equiv-1\bmod p$, so its double lies in $F$. Full order is unnecessary.
+For example, $M=41$ works with $m=8$.
+
+Choose integers $a,b\ge1$ and set $L=M+a+b-2$, $K=b-1+m$. Require
+\begin{equation}
+ 2\max(a,b)>L,\qquad 2^L\equiv3^K\pmod M,\qquad
+ 2^{Ls}>3^{Ks-m}. \tag{1}
+\end{equation}
+A \emph{marking} of a parity word is a closed walk on the residues,
+taking $E(x)=x/2$ for a zero and $O(x)=(3x+1)/2$ for a one. Odd departures
+are permitted only on $F$. Prescribe $as$ visits to 0, $bs$ visits to
+$-1$ and $s$ visits to every other vertex, counting departures. This
+auxiliary walk need not be the reduction of the rational orbit.
+
+For $1\le t<s$ let $C_s(t)$ count the primitive rotation classes admitting
+a marking and having $k=(b-1)s+mt$ odd steps. Define
+\[
+ S_j=\sum_{\substack{1\le t<s\\\vp(t)=j}}C_s(t)
+ \qquad (0\le j<r),\qquad \eps=-\sgn(E).
+\]
+\sub{Theorem 1}
+Every admissible word has one of the displayed weights, and each weight
+occurs. Its cycle is positive, $M\mid N$ and $\vp(D)=h+\vp(t)$.
+When $p\nmid t$, we have $p\nmid q$ and $tC_s(t)\equiv\eps\bmod p$.
+The counts satisfy
+\begin{equation}
+ \boxed{\quad \vp(S_0)\ge 2r,\qquad
+ \vp(S_j)\ge 3r-j-1\quad(1\le j<r).\quad} \tag{2}
+\end{equation}
+Consequently the total is divisible by $p^{2r}$. The term $S_0$ counts
+exactly the group with $\vp(D)=h$. Some higher groups may also
+contain cycles with $p\nmid q$.
+
+\sub{Theorem 2}
+For $p=5$, $h=1$ and any admissible $a\equiv2,\ b\equiv1\bmod5$,
+every inequality in (2) is an equality. The total has valuation $2r$.
+The pair $(22,26)$ works simultaneously for every $r$. For each fixed
+$r$ there are also infinitely many such pairs with largest weight
+$\lfloor Ls\log_3 2\rfloor$.
+
+\sub{Relation to earlier work}
+Plasma AI [2] constructs many negative rational cycles with a common large
+divisor at fixed weight. Hong [3] studies gcd statistics for uniform words.
+Here we ask for exact divisibility of counts in selected positive families.
+The determinant approach to A331562 [4,5] motivates prescribing visits.
+We derive (2) directly, without invoking the general determinant theorem.
+
+\newpage
+\topic{3 \quad ENUMERATION}{From an auxiliary walk to a primitive cycle}
+\sub{Balance and uniqueness}
+The even order assumption gives $-1\in H$, since $-1$ is the unique
+element of order two modulo the odd prime power $M$. Thus $0,-1,1\in F$.
+Formally subtract $(a-1)s$ even loops at 0 and $(b-1)s$ odd loops at
+$-1$ from a balanced walk. Compare the resulting departures with $s$
+copies of the even permutation. Each residual odd departure at $x$ moves
+one arrival from $E(x)$ to $E(3x+1)$. On $F$ the permutation $x\mapsto3x+1$
+is conjugate to multiplication by 3 on $H$ via $x\mapsto2x+1$.
+It is a single cycle. Balance therefore makes every residual odd
+multiplicity the same integer $t$.
+
+At 1 we see $0\le t\le s$. At $t=0$ the walk cannot leave 0, and at $t=s$
+it cannot leave $-1$. This gives $1\le t<s$ and $k=(b-1)s+mt$.
+The last inequality in (1) makes $D>0$. Since both branch maps are
+permutations, two different markings of the same rooted word differ
+at every position. They cannot both have the prescribed majority vertex.
+In particular a period of the word is a period of the marking.
+
+Closure gives $N\equiv Dx_0\bmod M$ at the starting residue $x_0$. Write
+\[
+ D=(2^{Ls}-3^{Ks})+3^k(3^{m(s-t)}-1).
+\]
+By lifting the exponent the two terms have valuations at least $h+r$
+and exactly $h+\vp(t)$, respectively. This proves the assertions on
+$D$, $N$ and $q$.
+
+\sub{Last exits and repetitions}
+Write $d_x$ and $o_x$ for the visits and odd departures. Let $W_s(t)$ count
+all words rooted at residue 1, including powers. Let $\tau$ be the principal
+cofactor at 1 of the outdegree Laplacian with row
+$d_x\delta_x-(d_x-o_x)\delta_{E(x)}-o_x\delta_{O(x)}$.
+Here $\delta_y$ denotes the unit row at $y$.
+The directed tree and last-exit formulas [6] give
+\begin{equation}
+ W_s(t)=\frac{\tau}{ab\,s^{M-1}}\prod_x\binom{d_x}{o_x},
+ \qquad
+ sC_s(t)=W_s(t)-\one_{p\mid t}W_{s/p}(t/p).
+ \tag{3}
+\end{equation}
+When $p\nmid t$ the entire lower-scale term is omitted.
+Indeed a choice of ordered bit lists is a tour exactly when the last
+departures at the nonroot vertices form a tree toward 1. The proportion
+of such lists is $\tau/\prod_{x\ne1}d_x$. All even edges occur. Their
+inverses are accessible along the corresponding even cycles, and on
+$F$ an odd step followed by an inverse even step reaches $3x+1$.
+The doubling hypothesis gives strong connectivity. We may choose the
+root list $1^t0^{s-t}$, which cannot be a proper power since it has just
+two cyclic changes. By uniqueness of the marking this yields a primitive word.
+
+A repetition multiplicity divides $s$ and $t$. Thus every imprimitive
+rooted word is the $p$-fold repeat of a unique lower-scale rooted word.
+Each primitive rotation class gives exactly $s$ distinct rootings at 1.
+This proves the subtraction in (3).
+
+\newpage
+\topic{4 \quad NORMALIZATION}{The factor that records the order of the edges}
+The added loops cancel from the Laplacian. Factoring $s$ from each of
+the $M-m$ forced rows gives $\tau=s^{M-m}U(s,t)$, where $U$ is integral
+and homogeneous of degree $m-1$. We need the constant term
+\begin{equation}
+ U(0,1)=\eps. \tag{4}
+\end{equation}
+Indeed at $(0,1)$ the free rows become $\delta_{E(x)}-\delta_{O(x)}$
+and the forced rows become $\delta_x-\delta_{E(x)}$.
+Move old column $E(x)$ to column $x$. Free rows now point from $x$ to
+$3x+1$ and forced rows are negatives of rows pointing from $x$ to $2x$.
+Deleting the edge out of 1 leaves one tree directed to 1.
+The signed cofactors along the deleted row agree because all row sums
+vanish. Thus the column permutation contributes $\sgn(E)$.
+There are $M-m$ forced rows, an odd number, giving (4).
+
+Define the following quantities for $1\le t<s$.
+\[
+ \begin{aligned}
+ Q_s(t)&=\frac{t}{s}W_s(t),&
+ P_{c,s}(v)&=\prod_{1\le i<v}(1-cs/i),\\
+ f(z)&=\frac{U(z,1)}{1+(b-1)z},&
+ B(z)&=\frac{(1-az)(1-z)^{m-1}}{1+(b-1)z},\\
+ R_s(v)&=\prod_{1\le i<v}B(s/i),&
+ \ell&=a+b+m-2=-B'(0).
+ \end{aligned}
+\]
+The normalization is exact at every $t$, including nonunits. In fact
+\begin{equation}
+ Q_s(t)=P_{b,s}(s) f(s/t)R_s(t). \tag{5}
+\end{equation}
+To see this, the binomial product in (3) equals
+$\binom{as}{t}\binom{bs}{s-t}\binom{s}{t}^{m-2}$. Extract the first
+factor of each binomial using
+$\binom{cs}{v}=(cs/v)(-1)^{v-1}P_{c,s}(v)$.
+The signs multiply to $-1$. Hence
+\[
+ Q_s(t)=\frac{U(s/t,1)}{1-s/t}
+  P_{a,s}(t)P_{1,s}(t)^{m-2}P_{b,s}(s-t).
+\]
+Reflection gives $P_{b,s}(s-t)=P_{b,s}(s)
+ \prod_{i=1}^t(1-s/i)/(1+(b-1)s/i)$, proving (5).
+All arguments $s/i$ lie in $p\Z_p$, so $Q_s(t)\equiv\eps\bmod p$.
+For $p\nmid t$, (3) reads $t C_s(t)=Q_s(t)$.
+
+\sub{The adjacent-level supercongruence}
+Fix $d\ge1$. For $r\ge d$ put
+$A_d(r)=\sum_{1\le u<p^d,\ p\nmid u} W_{p^r}(p^{r-d}u)$.
+By (3), $A_d(d)=p^d S_0$ at scale $p^d$ and
+$A_d(r)-A_d(r-1)=p^r S_{r-d}$ for $r>d$. Thus (2) is equivalent to
+\begin{equation}
+ A_d(d)\equiv0\pmod {p^{3d}},\qquad
+ A_d(r)\equiv A_d(r-1)\pmod{p^{3r+d-1}}\quad (r>d). \tag{6}
+\end{equation}
+Here $p,h,a,b$ are held fixed and (1) is required at the higher scale. Positivity at scale $p^r$ implies
+positivity at all smaller scales in this comparison.
+
+\newpage
+\topic{5 \quad ARITHMETIC}{Two summations by parts}
+Work in $\Z_p$. Divisibility by an integer means divisibility by its
+$p$-part. A star on a sum restricts its index to positive $p$-units.
+Write $w=p^d$, $d\ge1$. For any power series $B\in\Z_p[[z]]$ with
+$B(0)=1$, put $R_i=\prod_{1\le k<i}B(w/k)$ for $i\le w$.
+
+\sub{Lemma 3. Weighted prefixes}
+Suppose $e$ is 0 or 1, and $g,b_0$ are integral functions on positive
+units. For $p\mid v$ and units $0<u<v$, suppose
+\[
+ g(v-u)+g(u)\equiv v b_0(u)\pmod{v^2},\qquad
+ \unit_{u<v} b_0(u),\ \unit_{u<v}g(u)/u\ \in (v/p^e)\Z_p.
+\]
+Then
+\[
+ \unit_{u<w}R_u g(u)\in (w^2/p^e)\Z_p.
+\]
+For any integral function $A$ with $\unit_{u<v}A(u)\in(v/p^e)\Z_p$
+at all multiples of $p$, we also have
+$\unit_{u<w}R_u A(u)\in(w/p^e)\Z_p$.
+
+\textit{Proof.}
+The last assertion follows by summation by parts. At $i<w$ the difference
+$R_i-R_{i+1}$ is divisible by $w/i$. The prefix through $i$ has the
+required bound when $p\mid i$ and is integral otherwise. The same
+argument applies to a sum over all indices with the same prefix bound.
+
+Put $F(i)=\unit_{u\le i}g(u)$ and $G(v)=\sum_{i=1}^v F(i)/i$.
+Pairing $u$ with $v-u$ gives $F(v)\in(v^2/p^e)\Z_p$ at multiples of $p$.
+We claim $G(v)\in(v/p^e)\Z_p$ there. The endpoint $i=v$ already
+satisfies this. Pair $i$ with $v-i$ in the rest, averaging the two
+copies of the sum. For unit $i$, reflection gives
+$F(v-i)\equiv F(i-1)\bmod v$, so the pair is congruent to $g(i)/i$
+modulo $v$. These terms give the required bound in aggregate.
+
+For $p\mid i$ with $\vp(i)<\vp(v)$, the omitted tail gives
+\[
+ F(v-i)-F(i)
+ = F(v)-\unit_{u<i}\bigl(g(v-u)+g(u)\bigr)
+ \ \in\ (vi/p^e)\Z_p.
+\]
+Since $i^2/p^e$ divides $F(i)$, the pair of quotients vanishes modulo
+$v/p^e$. If $\vp(i)\ge\vp(v)$ each term already suffices. This proves
+the claim, including integrality of the quotients.
+
+Finally $R_i-R_{i+1}=-wB'(0)R_i/i+O((w/i)^2)$, with the error in
+$(w/i)^2\Z_p$. Summing by parts gives
+\[
+ \unit_{u<w} R_u g(u)
+ \equiv -wB'(0)\sum_{i<w,\ i\ge1}R_i F(i)/i
+ \pmod{w^2/p^e}.
+\]
+Apply the first paragraph with the bound for $G$, since
+$G(w)-F(w)/w$ gives the last prefix. \hfill$\square$
+
+\newpage
+\topic{6 \quad HARMONIC SUMS}{Unit weights and reflected tails}
+Write $H_k(x)=\unit_{i<x}i^{-k}$ for $k\ge1$. We call a function
+$A$ on positive integers or their $p$-units \emph{1-Lipschitz} if
+$A(u)-A(v)\in(u-v)\Z_p$ for all arguments. For such an integral function
+on units,
+\begin{equation}
+ \unit_{u<v}A(u)\in(v/p)\Z_p\quad(p\mid v).
+ \tag{7}
+\end{equation}
+Indeed a complete block of length $p^l$ splits into $p$ translates
+of a block of length $p^{l-1}$. For $l\ge2$ the sums agree modulo
+$p^{l-1}$, proving (7) by induction and concatenation.
+
+For $p\mid x$ this gives $H_k(x)\in(x/p)\Z_p$. More precisely,
+\[
+ H_2(x),H_3(x)\in x\Z_p,\qquad H_1(x)\in x^2\Z_p.
+\]
+For $H_2$ multiply the unit residues by 2, and for $H_3$ negate them.
+For $H_1$ pair the terms at $i$ and $x-i$ to obtain
+$2H_1(x)\equiv-xH_2(x)\bmod x^2$.
+
+\sub{The unit stratum}
+Take $g(u)=1/u$ and $b_0(u)=-1/u^2$ in Lemma 3 with $e=0$.
+The hypotheses on both prefixes follow from the bound on $H_2$.
+As $f(s/u)\equiv\eps+f'(0)s/u\bmod s^2$ for units, (3) and (5) give
+\[
+ \frac{S_0}{P_{b,s}(s)}
+ \equiv\eps\unit_{u<s}\frac{R_s(u)}u
+       +s f'(0)\unit_{u<s}\frac{R_s(u)}{u^2}
+ \equiv0\pmod{s^2}.
+\]
+Here $P_{b,s}(s)$ is a unit. This proves the first bound in (2).
+
+\sub{The functions used at nonunit weights}
+For a positive power $J$ of $p$, the functions
+$H_1(Ju)/J^2$ and $H_2(Ju)/J$ are integral and 1-Lipschitz.
+To see this, shift from $x=Ju$ to $x+y$ with $y=J\Delta>0$.
+Expanding inverse powers in $x/i$ over the units $i<y$ gives
+\[
+ \begin{aligned}
+ H_1(x+y)-H_1(x)&\equiv H_1(y)-xH_2(y)\pmod{J^2y/p},\\
+ H_2(x+y)-H_2(x)&\equiv H_2(y)\pmod{Jy/p}.
+ \end{aligned}
+\]
+These differences are divisible by $J^2\Delta$ and $J\Delta$ respectively.
+For $p\mid v$ and $0<u<v$, reflection of the tail gives
+\[
+ H_1(J(v-u))\equiv H_1(Ju)+JvH_2(Ju)\pmod{(Jv)^2}.
+\]
+Thus $g(u)=H_1(Ju)/(J^2u)$ obeys Lemma 3 with $e=1$ and
+$b_0(u)=-g(u)/u-H_2(Ju)/(Ju)$.
+Indeed both $b_0$ and $g(u)/u$ are 1-Lipschitz on units, so (7)
+supplies their prefix bounds.
+
+\newpage
+\topic{7 \quad NONUNIT WEIGHTS}{The gain from removing repetitions}
+Fix $1\le j<r$ and write $J=p^j$, $d=r-j$, $w=p^d$, $t=Ju$,
+where $p\nmid u$ and $1\le u<w$. Put
+\[
+ V_c(v)=\prod_{\substack{1\le i<v\\p\nmid i}}(1-cs/i),\qquad
+ \kappa=a^2+m-2+2b-b^2.
+\]
+In (3) the tree term is unchanged when $(s,t)$ is divided by $p$,
+by homogeneity. Separating the multiples of $p$ in each binomial gives
+\begin{equation}
+ Z=\frac{W_s(t)}{W_{s/p}(t/p)}
+  =V_a(t)V_1(t)^{m-2}V_b(s-t),
+ \qquad C_s(t)=\frac{Q_s(t)}{t}(1-Z^{-1}).
+ \tag{8}
+\end{equation}
+The product for the inverse has linear coefficient
+$\sum c/i$ and quadratic coefficient
+$\tfrac12((\sum c/i)^2+\sum c^2/i^2)$, with the ranges and multiplicities
+of (8). Since $p\mid t$, reflection gives
+\[
+ H_1(s-t)\equiv H_1(t)+sH_2(t)\pmod{s^2},\qquad
+ H_2(s-t)\equiv-H_2(t)\pmod s.
+\]
+Consequently
+\begin{equation}
+ 1-Z^{-1}\equiv
+ -s\ell H_1(t)-\frac{s^2}{2}\left(\kappa H_2(t)+\ell^2 H_1(t)^2\right)
+ \pmod{s^3}. \tag{9}
+\end{equation}
+Dividing by $sJ^2u$ leaves a congruence modulo $w^2$, since $s=Jw$.
+With $g$ as in Section 6 and
+$D_1(u)=\kappa H_2(Ju)/(Ju)+\ell^2 H_1(Ju)^2/(Ju)$, we obtain
+\[
+ \frac{C_s(Ju)}{sJ}\equiv
+ Q_s(Ju)\left(-\ell g(u)-\tfrac w2 D_1(u)\right)\pmod {w^2}.
+\]
+For the remaining factor telescope the ratios of $Q$ from scale $w$
+to $Jw$. Each ratio is (8) at scale $Pw$, parameter $Pu$, for
+$P=p,p^2,\ldots,J$. The linear term of (9) gives
+\[
+ \frac{Q_s(Ju)}{Q_w(u)}\equiv1+wD_2(u)\pmod{w^2},\qquad
+ D_2(u)=-\ell\sum_{i=1}^j p^i H_1(p^iu).
+\]
+Inserting (5) with $f(w/u)\equiv\eps+wf'(0)/u\bmod w^2$ yields
+\begin{equation}
+ \frac{C_s(Ju)}{sJ}\equiv P_{b,w}(w)R_w(u)
+ \bigl(-\eps\ell g(u)+wA(u)\bigr)\pmod {w^2}, \tag{10}
+\end{equation}
+where $A=-\eps D_1/2-\ell g(f'(0)/u+\eps D_2)$.
+All these functions are integral and 1-Lipschitz on units by Section 6.
+In (10) Lemma 3 gives $w^2/p$ for the weighted sum of $g$, and
+(7) with the lemma gives $w/p$ for the weighted sum of $A$.
+Thus $sJw^2/p=p^{3r-j-1}$ divides $S_j$. This proves Theorem 1. \hfill$\square$
+
+\newpage
+\topic{8 \quad SHARPNESS}{The first surviving digit at five}
+Take $p=M=5$, $a\equiv2$ and $b\equiv1\bmod5$.
+Then $m=4$, $\eps=1$, $\ell\equiv0$ and $\kappa\equiv2\bmod5$.
+The free set is $\{0,1,3,4\}$. The following table lists the two
+departure multiplicities at each vertex. The even self-loop at 0 and
+the odd self-loop at 4 account for the dependence on $a$ and $b$.
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{rcccc}
+\toprule
+$x$& $E(x)$ & Even departures & $O(x)$ & Odd departures\\
+\midrule
+0 & 0 & $as-t$ & 3 & $t$\\
+1 & 3 & $s-t$ & 2 & $t$\\
+2 & 1 & $s$   & 1 & $0$\\
+3 & 4 & $s-t$ & 0 & $t$\\
+4 & 2 & $s-t$ & 4 & $(b-1)s+t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Toward root 1 the last exits are forced to be
+$0\to3$, $3\to4$, $4\to2$, $2\to1$. Thus
+$\tau=t(s-t)^2s$ and $U(z,1)=(1-z)^2$. In particular
+\[
+ f'(0)=-(b+1)\equiv3,\qquad B'(0)\equiv0,\qquad
+ [z^2]B(z)\equiv-\kappa/2\equiv-1\pmod5.
+\]
+
+\sub{One further digit of the reciprocal sums}
+Set $c=H_2(5)/5\equiv4\bmod5$. For $5\mid x$,
+\begin{equation}
+ H_2(x)\equiv cx\pmod{5x},\qquad
+ H_1(x)\equiv-cx^2/2\pmod{5x^2}.
+ \tag{11}
+\end{equation}
+For the first formula pass from $P=5^l$, $l\ge1$, to $5P$ by summing
+the expansions in the five shifts $b'P$, $0\le b'<5$. The linear term
+uses $P\mid H_3(P)$ and $5\mid\sum b'$, and the quadratic uses
+$5\mid\sum (b')^2$. Terms of degree at least three vanish modulo $25P$.
+Thus $H_2(5P)\equiv5H_2(P)\bmod 25P$. Also, for $5\mid x,y$,
+\[
+ H_2(x+y)-H_2(x)\equiv H_2(y)\pmod{5y}.
+\]
+Indeed the linear shift uses $y\mid H_3(y)$, and higher terms use (7).
+Concatenation gives the first assertion of (11). Pairing $i$ with $x-i$
+and using $x\mid H_3(x)$ gives the second. The shift estimate also shows
+that $H_2(Ju)/(Ju)=c+5A_0(u)$ on units for a 1-Lipschitz integral $A_0$.
+In fact $(H_2(Ju)/J-cu)/5$ is 1-Lipschitz by taking $y=J\Delta$ in
+the shift estimate and using (11). Dividing by $u$ on the unit domain preserves this property.
+
+\sub{Nonunit groups}
+In (10) the first term sums to zero modulo $w^2$ since $5\mid\ell$.
+Moreover $A(u)=-\kappa c/2+5A_1(u)$ with $A_1$ integral and
+1-Lipschitz. The term in $5A_1$ contributes zero modulo $w^2$ after
+multiplication by $w$ and summation. Since $5\mid B'(0)$, we have
+$R_w(i)-R_w(i+1)\in(5w/i)\Z_5$. Summation by parts against the prefix
+count of units gives
+$\unit_{u<w}R_w(u)\equiv 4w/5\bmod w$.
+Indeed the end factor $R_w(w)$ is 1 modulo 5, and the count through a
+multiple $i$ of 5 is $4i/5$. Therefore
+\begin{equation}
+ \frac{S_j}{5^{3r-j-1}}\equiv\kappa c/2\equiv4\pmod5
+ \qquad (1\le j<r). \tag{12}
+\end{equation}
+
+\newpage
+\topic{9 \quad SHARPNESS}{The unit group and the critical weight}
+For brevity write $R_i=R_s(i)$. As in Section 8, differences of $R_i$
+gain a factor of five. Abel summation against $H_2$ and (11) give
+\[
+ \unit_{t<s} R_t/t^2\equiv cs\pmod{5s},\qquad
+ \unit_{t<s} R_t/t^3\equiv0\pmod5.
+\]
+The second formula follows by negation on the unit residues.
+For the first reciprocal sum retain the quadratic term of $B$ in the
+proof of Lemma 3. With $F(i)=H_1(i+1)$ we have
+\[
+ \unit_{t<s}R_t/t
+ \equiv R_s H_1(s)-sB'(0)\sum_{1\le i<s} R_i F(i)/i
+       -s^2[z^2]B(z)\sum_{1\le i<s} R_i F(i)/i^2
+ \pmod{5s^2}.
+\]
+Indeed $i^2\mid F(i)$ and every further power of $s/i$ gains a five.
+The middle term vanishes by the $G$ estimate of Lemma 3 for $e=0$,
+using $5\mid B'(0)$. For the last sum $R_i\equiv1\bmod5$.
+At unit indices, $F(i)/i^2$ depends modulo five only on $i\bmod5$.
+The four values are $1,1,4,0$, with sum 1 modulo five.
+Each nonunit contributes $-c/2$ by (11). Thus
+\[
+ \sum_{1\le i<s}F(i)/i^2\equiv
+ 5^{r-1}-(5^{r-1}-1)c/2
+ \equiv\begin{cases}1&r=1,\\2&r\ge2\end{cases}\pmod5 .
+\]
+Combining the three reciprocal sums in the expansion of $f(s/t)$
+and using $P_{b,s}(s)\equiv1\bmod5$ gives
+\[
+ \frac{S_0}{5^{2r}}\equiv
+ -\frac c2+\sum_{1\le i<s}F(i)/i^2+f'(0)c
+ \equiv\begin{cases}1&r=1,\\2&r\ge2\end{cases}\pmod5.
+\]
+By (12) only $j=r-1$ can also contribute at order $2r$ when $r\ge2$.
+In all cases the total divided by $5^{2r}$ is 1 modulo five.
+
+\sub{Realizing the endpoint}
+For $(a,b)=(22,26)$ we have $(L,K)=(51,29)$, $52>51$,
+$2^{51}\equiv3^{29}\bmod5$ and $2^{51}>3^{29}$, valid at every scale.
+To hit the critical weight for fixed $s$, set $\lambda=\log_3 2$.
+Choose arbitrarily large $L\equiv11\bmod20$ and $K\equiv9\bmod20$
+with
+\[
+ 3/s<K-\lambda L<4/s.
+\]
+Such pairs exist by the density of irrational rotations, since $\lambda$
+is irrational. Put $b=K-3$ and $a=L-K$. These have the required
+residues, $2b>L$ for large $L$, and $Ks-4=\lfloor Ls\lambda\rfloor$.
+This proves Theorem 2. \hfill$\square$
+
+\newpage
+\topic{10 \quad EXAMPLES AND SOURCES}{Reproducing the counts}
+For $(p,h,a,b)=(5,1,22,26)$ the Laplacian cofactor in Section 8 gives
+the following formula for words rooted at 1.
+\[
+ W_s(t)=\frac{t(s-t)^2}{ab\,s^3}
+ \binom{as}{t}\binom{bs}{s-t}\binom{s}{t}^{\!2}.
+\]
+Using (3), the first four levels give the table below. Each pair shows
+the valuation of $S_j$ followed by the residue of its unit part modulo five.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrcccc}
+\toprule
+$r$ & Period & $j=0$ & $j=1$ & $j=2$ & $j=3$\\
+\midrule
+1 &255      & $(2,1)$ & & &\\
+2 &1,275    & $(4,2)$ & $(4,4)$ & &\\
+3 &6,375    & $(6,2)$ & $(7,4)$ & $(6,4)$ &\\
+4 &31,875   & $(8,2)$ & $(10,4)$ & $(9,4)$ & $(8,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the critical endpoint, $(a,b,s)=(402,686,5)$ gives length 5,455
+and top weight 3,441. Its top count is $1{,}349{,}397{,}084$.
+For a higher modulus take $(p,h,r,a,b)=(5,2,2,148,243)$.
+The period is 10,350 and the critical weight is 6,530. Here both
+$S_0$ and $S_1$ have valuation four, while their sum has valuation six.
+
+The accompanying Python program uses integer Laplacian cofactors.
+Its tests also count walks by a separate state recurrence for $M=5$,
+compare against a literal step recurrence on small inputs, and
+construct parity words to check rational returns. These calculations
+are checks on the formulas. No finite enumeration is used in the proof.
+
+\sub{References and provenance}
+\begingroup\small
+\smallref{1}{J. C. Lagarias,
+\href{https://doi.org/10.4064/aa-56-1-33-53}{The set of rational cycles for the $3x+1$ problem}.
+\emph{Acta Arithmetica} \textbf{56} (1990), 33--53.}
+\smallref{2}{Plasma AI, \href{\plbase/paper/README.md}{\emph{Limit laws, the backward tree, and orbit constraints for the Collatz map}}.
+See \href{\plbase/wiki/theory/models_computation/tao_power_rate/L14497_zero_classes_for_cycle_divisors/_index.md}{L14497 on numerator divisors}
+and \href{\plbase/wiki/theory/g0_cycles/L14456_critical_products_and_cancellation/_index.md}{L14456 on the critical weight}.
+Repository revision \texttt{e501190}, 2026.}
+\smallref{3}{C. M. Hong, \href{https://hexagonmath.org/pdf/2612.04976v1}{\emph{Collatz Cycles Cancel at Random: A Sharp Census for $3x+b$}}.
+Preprint, Hexagon 2612.04976v1, 2026.}
+\smallref{4}{\texttt{rbajaj5/a183068-supercongruence}, revision \texttt{e6955c6}.
+The \href{\scbase/A331562UniformRationalDiagonal.md}{A331562 determinant ratio} suggested the visit prescription.
+The \href{\scbase/A365029AllLevelDigitReduction.md}{A365029 digit reduction} and
+\href{\scbase/A376466OrdinaryTower.md}{A376466 reciprocal moments} motivated the separation in (8)
+and the use of two weighted prefixes in Lemma 3.}
+\smallref{5}{Open Math Agents,
+\href{\omabase/oeis-a331562.lean\#L36-L43}{source attribution} and
+\href{\omabase/oeis-a331562.lean\#L4992-L5003}{cubic supercongruence for totally unimodular determinant ratios},
+revision \texttt{919f7e3}. This supplies an alternative route to the total count.}
+\smallref{6}{T. van Aardenne-Ehrenfest and N. G. de Bruijn,
+\href{https://research.tue.nl/en/publications/circuits-and-trees-in-oriented-linear-graphs-3/}{Circuits and trees in oriented linear graphs}.
+\emph{Simon Stevin} \textbf{28} (1951).}
+\endgroup
+\end{document}
