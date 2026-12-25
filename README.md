@@ -2,7 +2,11 @@
 
 [Read the paper (PDF)](paper/supercongruences.pdf) · [LaTeX source](paper/supercongruences.tex) · [Exact counter](cycles.py) · [Independent walk counts](tests/walk_dp.py)
 
-**Research draft · 25 December 2026.** This repository studies prime-power divisibility of counts of positive rational Collatz cycles. It contains one paper and its reproducibility materials. The proofs are AI-assisted drafts. They have not been externally refereed or formalized. Priority is unassessed. The integer Collatz conjecture remains open.
+**Research draft · 25 December 2026.** A prime can divide the number of rational Collatz cycles in a family even when it divides none of the individual counts at fixed weight. We give sharp bounds for this cancellation in families defined by visits to a residue graph.
+
+The paper uses the shortcut map, which sends a rational with odd denominator to $x/2$ when its reduced numerator is even and to $(3x+1)/2$ otherwise. A cycle is primitive if its parity word has no shorter period. We count each cycle once up to rotation.
+
+**Status.** This AI-assisted draft has not been externally refereed or formalized. The tests verify finite examples. No claim of priority or resolution of the integer Collatz conjecture is made.
 
 ## A small example
 
@@ -26,22 +30,32 @@ $$
 v_p(S_0)\ge 2r,\qquad v_p(S_j)\ge 3r-j-1\quad(1\le j<r).
 $$
 
-Equation (6) gives the equivalent supercongruence between successive levels of the rooted counts. For each fixed $d$ and $r>d$, the modulus is $p^{3r+d-1}$. Theorem 2 gives a single family at five that attains all the bounds at every scale. It also constructs examples whose largest weight is exactly $\lfloor n\log_3 2\rfloor$.
+Equation (6) gives the equivalent supercongruence between successive levels of the rooted counts. For fixed $d=r-j$ and $r>d$, the modulus is $p^{3r+d-1}$. Theorem 2 gives a single family at five that attains all the bounds at every scale. It also constructs examples whose largest weight is exactly $\lfloor n\log_3 2\rfloor$.
 
 The statement concerns a selected class of rational cycles. The congruence sums over weights. No conclusion that the reduced denominator is one follows. The auxiliary residue walk need not be the rational orbit reduced modulo the chosen prime power.
 
 ## Reproduce
 
-Use Python 3.10 or newer. All examples and tests use the standard library. From the repository root run
+Use Python 3.10 or newer. The standard library suffices. The first command runs the tests and compares all five saved examples against fresh output. From the repository root run
 
 ```sh
 python3 -m unittest discover -v
 python3 cycles.py --weights
 python3 cycles.py --word 4
-python3 cycles.py --a 22 --b 26 --r 3
+for r in 1 2 3 4; do python3 cycles.py --a 22 --b 26 --r "$r"; done
 python3 cycles.py --p 5 --h 2 --r 2 --a 148 --b 243
 python3 cycles.py --a 402 --b 686 --weights
 ```
+
+The flags match Section 2 of the paper. Run `python3 cycles.py --help` for the defaults.
+
+| Options | Mathematical meaning |
+|---|---|
+| `--p`, `--h` | Prime and exponent of the graph modulus $M=p^h$ |
+| `--r` | Visit scale $s=p^r$ |
+| `--a`, `--b` | Prescribe $as$ visits to 0 and $bs$ visits to $-1$ |
+| `--weights` | Show the counts at each individual weight |
+| `--word T` | Construct and check a primitive word at parameter $t=T$ |
 
 [Saved examples](examples/) include an explicit period-145 word and its unreduced numerator, return difference and reduced denominator. The program checks the marking, primitivity, actual rational parities and return. Its default output groups counts by $j$. The last column gives $S_j/p^{\text{lower bound}}$ modulo $p$. A zero means the lower bound is exceeded.
 
@@ -57,6 +71,14 @@ pdflatex -halt-on-error supercongruences.tex
 
 ## Where the question came from
 
-[Plasma AI’s L14497](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/models_computation/tao_power_rate/L14497_zero_classes_for_cycle_divisors/_index.md) studies a common divisor of the return numerator and difference. [L14456](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/g0_cycles/L14456_critical_products_and_cancellation/_index.md) motivates testing the critical weight. The present results do not improve their unrestricted estimates.
+[Plasma AI’s L14497](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/models_computation/tao_power_rate/L14497_zero_classes_for_cycle_divisors/_index.md) studies a common divisor of the return numerator and difference. [L14456](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/g0_cycles/L14456_critical_products_and_cancellation/_index.md) motivates testing the critical weight. The paper treats a separate positive family. It does not extend the size range of Plasma’s divisor construction or improve their general denominator bound.
 
 The visit counts grew out of the [A331562 determinant ratio](https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results/A331562UniformRationalDiagonal.md) and the [subsequent Open Math Agents theorem](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L4992-L5003). The proof separates indices as in [A365029](https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results/A365029AllLevelDigitReduction.md) and uses weighted reciprocal sums motivated by [A376466](https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results/A376466OrdinaryTower.md). It supplies the arithmetic argument for each valuation group directly. Section 10 lists the sources and credits.
+
+## Citation and feedback
+
+For a reproducible citation, include the Git commit of the version used. The [revision history](https://github.com/rbajaj5/supercongruences-in-rational-collatz-dynamics/commits/main/) gives the full identifier.
+
+> *Supercongruences in rational Collatz dynamics*. Research draft, 25 December 2026. GitHub repository `rbajaj5/supercongruences-in-rational-collatz-dynamics`.
+
+Corrections are welcome in [Issues](https://github.com/rbajaj5/supercongruences-in-rational-collatz-dynamics/issues). For mathematical comments, include a page and equation number. For a computational discrepancy, include the exact command and Python version.

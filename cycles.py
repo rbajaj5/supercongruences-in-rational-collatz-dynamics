@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from decimal import Decimal
 from math import comb, gcd, isqrt, prod
 
 
@@ -220,10 +221,22 @@ class Family:
         return numerator, D
 
 
+def decimal_text(value: int) -> str:
+    """Print computed integers exactly without altering Python's input limits."""
+    return format(Decimal(value), 'f')
+
+
 def main():
     parser = argparse.ArgumentParser(description="Count marked rational Collatz cycles.")
-    for key, default in zip("phrab", [5, 1, 1, 10, 16]):
-        parser.add_argument("--"+key, type=int, default=default)
+    for key, default, meaning in [
+        ("p", 5, "prime, at least 5"),
+        ("h", 1, "graph exponent, modulus M = p^h"),
+        ("r", 1, "scale exponent, s = p^r"),
+        ("a", 10, "visits to residue 0 divided by s"),
+        ("b", 16, "visits to residue -1 divided by s"),
+    ]:
+        parser.add_argument("--"+key, type=int, default=default,
+                            help=f"{meaning} (default {default})")
     parser.add_argument("--weights", action="store_true", help="Print the individual counts")
     parser.add_argument("--word", type=int, metavar="T", help="Construct and verify a word at t=T")
     args = parser.parse_args()
@@ -234,7 +247,9 @@ def main():
             word = fam.witness(args.word)
             N, D = fam.verify_word(word, args.word)
             print(word)
-            print(f"N={N}\nD={D}\nq={D//gcd(N,D)}")
+            print("N=" + decimal_text(N))
+            print("D=" + decimal_text(D))
+            print("q=" + decimal_text(D//gcd(N, D)))
             return
         totals = [0]*fam.r
         if args.weights:
@@ -243,7 +258,7 @@ def main():
             c = fam.count(t)
             totals[vp(t, fam.p)] += c
             if args.weights:
-                print(t, (fam.b-1)*fam.s + fam.m*t, c)
+                print(t, (fam.b-1)*fam.s + fam.m*t, decimal_text(c))
         print("j  v_p(D)  v_p(count)  lower_bound  leading_digit")
         for j, total in enumerate(totals):
             bound = 2*fam.r if j == 0 else 3*fam.r-j-1
