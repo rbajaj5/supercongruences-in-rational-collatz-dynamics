@@ -1,0 +1,369 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.02in,bottom=1.02in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{accent}{HTML}{075988}
+\definecolor{ink}{HTML}{15283C}
+\definecolor{subtle}{HTML}{485E70}
+\definecolor{line}{HTML}{C2D4D3}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={A supercongruence for rational Collatz cycle counts},
+pdfsubject={Arithmetic of the cycle construction in Plasma AI L14497}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\itshape A supercongruence for rational Collatz cycle counts}
+\fancyhead[R]{\small\color{accent}\sffamily\bfseries RESEARCH DRAFT}
+\fancyfoot[L]{\small\color{subtle}25 December 2026}
+\fancyfoot[R]{\small\color{accent}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\color{line}\hrule height .5pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\topic}[2]{\par\pdfbookmark[0]{#2}{sec\thepage}{\color{accent}\small\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{accent}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\smallref}[2]{\par\hangindent=2.05em\noindent\makebox[2.05em][l]{\color{accent}\sffamily[#1]}#2\par}
+\newcommand{\scbase}{https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results}
+\newcommand{\plbase}{https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d}
+\newcommand{\prf}{\plbase/wiki/theory/models_computation/tao_power_rate/L14497_zero_classes_for_cycle_divisors}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dl}{\mathrm d\log}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal C}
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+\pdfbookmark[0]{The proposed results}{s1}
+{\color{accent}\sffamily\bfseries\small RESEARCH DRAFT\quad /\quad RATIONAL DYNAMICS}\par
+\vspace{7pt}
+{\fontsize{25}{29}\selectfont A supercongruence for rational\\Collatz cycle counts\par}
+\vspace{7pt}
+{\color{subtle}\large Two counting laws for powers of five in reduced denominators\par}
+\vspace{8pt}
+\textbf{Question.} Plasma AI's \href{\prf/_proof.md}{L14497} constructs cycles with a large common divisor of numerator and denominator. What arithmetic appears when cycles are counted according to which factors survive reduction? We propose a law for a full family and a second law for a positive variant of that construction.
+
+\sub{All cycles at a prescribed length and weight}
+For a rational $x$ of odd denominator, use $x/2$ if its reduced numerator is even and $(3x+1)/2$ if it is odd. Let $W_r$ count primitive positive rational cycles of least period $5^{r+1}$ with exactly $3\cdot5^r$ odd steps, up to rotation, whose reduced denominator is divisible by $5^{r+1}$. This is the full power available. We propose that for every $r\ge0$,
+\[
+ \boxed{\displaystyle W_{r+2}-6W_{r+1}+5W_r\equiv 5^{2r+2}\pmod{5^{2r+3}}.}
+\]
+Thus the valuation of this combination is exactly $2r+2$. For example $W_0=2$, $W_1=105182$ and $W_2\equiv232\bmod3125$. No block construction or restriction on the order of the bits is imposed. Page 8 gives a general formula and the proof.
+
+\sub{A positive variant of Plasma AI's construction}
+At $n=5^r$, $r\ge1$, choose four distinct binary words $V_0,\ldots,V_3$ with $2n$ zeros and $3n$ ones each. Set $U_0=10$, $U_1=U_2=01$. Concatenate $U_{j\bmod 3}V_{j\bmod4}$ in order for $0\le j<12$. Write $D=2^{12(5n+2)}-3^{12(3n+1)}$. Let $H_r$ count the resulting cycles up to rotation whose reduced denominator $q$ satisfies $v_5(q)<v_5(D)$. Then
+\[
+ \boxed{\displaystyle H_{r+2}-6H_{r+1}+5H_r\equiv 4\cdot5^{2r+2}\pmod{5^{2r+3}}.}
+\]
+Both formulas follow from more general results using $an$ zeros and $bn$ ones. The second generalization also covers negative cycles of the type used in L14497. Neither result excludes an integer cycle or improves a bound on the smallest denominator.
+
+\sub{Why two powers appear at each step}
+The five-state determinant gives a residue on a curve with a symmetry exchanging two functions. That symmetry fixes the constant in a change of variables. A product over roots of unity cancels a linear term. A second cancellation comes from integrating by parts. The treatment of low-order terms is motivated by Ravi Bajaj and Alexander Burns' \href{\scbase/EulerProductCubicCartierMoments.md}{work on Cartier operators}. Page 3 also treats other primes.
+
+{\small\color{subtle}AI-assisted research draft. The proofs use no numerical premise. External review and formal verification are pending. No priority claim is made.}
+
+\newpage
+\topic{01 \quad / \quad THE COUNT}{From words to a five-state determinant}
+Let $a=2d$, $b\ge1$, $d\ge1$, $d+b$ even. For the second count use the construction on page 1 with counts $an,bn$ and put $m=(a+b)n+2$, $\ell=bn+1$, $D=2^{12m}-3^{12\ell}$. The shortcut branches are $z/2$ and $(3z+1)/2$. For a word $w$, define $N(w)$ by $2^{|w|}T_w(z)=3^{|w|_1}z+N(w)$. A full word has rational start $N(w)/D$. Its rotations have the prescribed parities since $D$ is odd and the parity of $N$ is the first bit. All points have the same reduced denominator $q=|D|/\gcd(N(w),D)$ by rotation and coprimality of $D$ to six.
+
+As in \href{\prf/_proof.md}{L14497, Sections 2--3}, compare the word with its shift by four blocks. Positions of disagreement project modulo $m$ to $\{0,1\}$. Any rotation between constructed words must preserve this set, hence shift by whole blocks, then by a multiple of three blocks by the $U$ pattern. These shifts cyclically permute the four distinct words. Thus the words are primitive and four ordered choices give each class. Either sign of $D$ is allowed.
+
+\sub{The selection rule}
+Since $3^b/2^{a+b}=1$ in $\FF_5$, $3^\ell/2^m=2$ there and $5\mid D$. In the concatenation formula $N(uv)=3^{|v|_1}N(u)+2^{|u|}N(v)$ the weights of successive blocks have ratio $3$ modulo five. The $U$ contributions vanish by summing a geometric progression of order four. Each $V_i$ contribution repeats three times up to a common unit. Thus cancellation occurs exactly when $\sum 3^i t_i=0$ in $\FF_5$, where $t_i=N(V_i)/2^{(a+b)n}$ modulo five. This tests a drop in valuation, allowing factors of five to remain.
+
+Let $v_t$ count individual words with residue $t$. Put $B=B_r=\binom{(a+b)n}{bn}$ and use $[n]=[X^{dn}y^{bn}]$. Define
+\[
+ P_c=(1-y^2)^2+cXy-X^2,\quad
+ V_r(c)=[n]\frac{Xy}{P_c},\quad V=V_r(1),\qquad
+ U=[n]\frac{1-y^2}{P_1}.
+\]
+From now on $U,V$ denote scalars. In particular $V_r(c)$ is distinct from a word label. Set $Me_t=xe_{3t}+ye_{4t+3}$ on the five states. Then $v=[x^{an}y^{bn}](I-M)^{-1}e_0$ and $\det(I-M)=(1-x-y)P_1(x^2,y)$. Subtract entry four from entries zero through three in the first column of the inverse. The numerators over $P_1(x^2,y)$ are
+\[
+ x^3+x^2-xy^2-xy+x-y^2+1,\quad -xy(x+y+1),\quad -xy(y+1),\quad -y(xy+y^2-1).
+\]
+Only terms of weight zero modulo four, assigning weights $1,2$ to $x,y$, can contribute. Hence
+\[
+ v=(c_0+U,c_0-V,c_0,c_0,c_0),\quad 5c_0=B-U+V,\quad
+ 4H_r=\sum_{\sum 3^i t_i=0}\prod_{i=0}^3(v_{t_i}-\#\{j<i:t_j=t_i\}).       \tag{1}
+\]
+The last formula enforces distinctness before dividing by rotations. For the first count, we use one individual word and its residue, with no prefixes or concatenation.
+
+\newpage
+\topic{02 \quad / \quad THE COEFFICIENT THEOREM}{A congruence at every prime above three}
+For this part alone, fix any prime $p\ge5$, put $n=p^r$ and keep $d,b\ge1$, $d+b$ even. Use $[n]$ and $V_r(c)$ as on page 2. Write $\lambda$ for the unique $(p-1)$st root of unity in $\ZZ_p$ congruent to $-4$ modulo $p$, and $\eps=(-1)^{(p-1)/2}$. At five we have $\lambda=1$.
+
+\sub{Theorem 1}
+For all $r\ge0$,
+\[
+ \boxed{\quad t_r=\frac{V_{r+1}(\lambda)-\eps V_r(\lambda)}{p^{2r+1}}\in\ZZ_p,
+ \qquad t_{r+e}\equiv t_r\bmod p,\qquad
+ e=\begin{cases}1&p\equiv1\bmod4,\\2&p\equiv3\bmod4.\end{cases}\quad}        \tag{2}
+\]
+For $p=5$ and $d=b=1$ the first digit is $4$, since $V_0(1)=1$ and $V_1(1)=46$. This proves exact valuation for the entire sequence. At $p=7$ and $d=b=1$ the first digits are $4,5$, so the second period is necessary. These illustrations use the expansion on page 10. Only the case $p=5$ is identified here with the five-state denominator test.
+
+\sub{A residue with a free parameter}
+First work formally near $c=-4$ and later specialize to $c=\lambda$. Write
+\[
+ S=\sqrt{4(1-y^2)^2+c^2 y^2},\qquad A=\frac{cy+S}2,\qquad h=\frac A{1-y^2},
+\]
+with $S(0)=2$. The two roots in $X$ are $A(y)$ and $-A(-y)$. Partial fractions give
+\[
+ [X^{dn}]\frac{Xy}{P_c}=\frac yS\big(A(y)^{-dn}-(-A(-y))^{-dn}\big).
+\]
+The two contributions agree at $y^{bn}$ by parity. Therefore
+\[
+ V_r(c)=\Res_{y=0} A^{-dn} y^{-bn}\omega,\qquad
+ \omega=\frac{2\,\dd y}{S}.                                                \tag{3}
+\]
+Here a residue is the coefficient of the inverse first power in a local coordinate, including the differential. The equation of the curve and its differential can be written
+\[
+ (1/y-y)(h-1/h)=c,\qquad
+ \omega=\frac{2\,\dl y}{(1/y-y)(h+1/h)} .
+\]
+Exchanging $y$ and $h$ preserves the first equation and negates $\omega$, by logarithmic differentiation. At $c=-4$ we have $S=2(1+y^2)$, $A=(1-y)^2$ and $h=(1-y)/(1+y)$. The next step keeps track of the change in $A$ as the parameter varies.
+
+\newpage
+\topic{03 \quad / \quad SYMMETRY}{A coordinate that separates the constant}
+Work over $\mathbb Q_p(i)$, $i^2=-1$. Use a formal parameter $t=(16-c^2)/64$ so $c=-4\sqrt{1-4t}$ with the root near one. Put
+\[
+ y=y_0(z)=\frac{z-1}{i(z+1)},\quad
+ L(z)=\big(1+t(z-z^{-1})^2\big)^{-1/2},\quad C=\CT_z L,\qquad
+ \omega=\frac{L(z)}{2i}\dl z.
+\]
+The constant term is taken in the Laurent polynomial at each degree of $t$. Write $\theta_z=z\,\dd/\dd z$. Set
+\[
+ Z(z)=z\exp\phi(z),\quad \theta_z\phi=L/C-1,\quad\CT_z\phi=0.
+\]
+Then $\omega=C\,\dl Z/(2i)$. Since $\phi$ is an even Laurent series antisymmetric under inversion, $Z$ fixes $1,-1,i,-i$, is odd, and commutes with inversion. Its formal inverse $z=z(Z)$ exists by recursion starting from $z=Z$ at $t=0$. Write $Y(Z)=y_0(z(Z))$.
+
+\sub{The exchange and its constant}
+On the chosen branch set $w=y_0^{-1}(h)$, so $w=i/z$ at $t=0$. Interchanging $y,h$ stays on the same formal branch. Indeed at $t=0$ the fractional linear relation between them is an involution, and the solution lifting that branch in the rational function field is unique by the nonzero derivative at a generic point. Since $\omega$ changes sign, $Z(w)Z(z)$ is constant in $z$. Evaluate at $z=1$, where $y=0$, $h=1$ and $w=i$, to get
+\[
+ h=Y(i/Z).
+\]
+All assertions here are formal over the rational function field with coefficients in $\mathbb Q_p(i)$, expanded in $t$. The ratios used next have value one at $t=0$.
+
+The logarithm of $Y/y_0(Z)$ has zero Laurent constant because $Y(-1/Z)=1/Y(Z)$, and similarly for $y_0$. Substitution $Z\mapsto i/Z$ gives the same conclusion for $h/h_0$, where $h_0=y_0(i/Z)$. Use the identity
+\[
+ (1-Y^2)(1-h^2)=-cYh
+\]
+and divide by its value at $t=0$. Taking logs and constant terms shows that each factor on the left contributes half of $\log(c/(-4))$. Consequently for $A_0=(1-y_0(Z))^2$,
+\[
+ \CT_Z\log(A/A_0)=\tfrac12\log(c/(-4)).                                    \tag{4}
+\]
+In particular the constant is fixed by the exchange. Discarding it would give the wrong adjacent-scale congruence.
+
+\newpage
+\topic{04 \quad / \quad PRECISION}{Controlling the change of variables}
+Let $\kappa(c)=\sqrt{c/(-4)}$ near one, $\kappa_*=\kappa(\lambda)$, and define
+\[
+ f=(\kappa_* A_0)^{-d} y_0(Z)^{-b},\qquad
+ D_*(Z)=-d\log\frac{A}{\kappa(c) A_0}-b\log\frac{Y}{y_0(Z)}.
+\]
+By (4), $\CT D_*=0$. Write $\theta_Z J=D_*$ with $\CT J=0$. Formula (3) becomes
+\[
+ V_r(c)=\frac C{2i}\left(\frac{\kappa(c)}{\kappa_*}\right)^{-dn}
+ \Res_{Z=1} f^n\exp(nD_*)\,\dl Z.                                           \tag{5}
+\]
+
+\sub{Coefficient estimates}
+At degree $j\ge1$ in $t$, the Laurent powers of $\phi$ have absolute value at most $2j$ and the coefficients have valuation at least $-(j-1)/4$. Indeed $L/C$ is integral with this support and the primitive divides by $2k$, $1\le |k|\le j$. Use $v_p(k)\le(|k|-1)/4$.
+
+These two bounds persist in products of series with integral constant coefficients at $t=0$, inversion of units with constant one, and exponentials and logarithms about zero and one. In a product of $m$ positive-degree terms the valuation before scalar factors is at least $-(j-m)/4$ and $v_p(m!),v_p(m)\le(m-1)/4$. They persist for $z(Z)/Z$ by solving $z/Z=\exp(-\phi(z))$ recursively. Substituting $z=Z(z/Z)$ into each Laurent monomial uses only integral binomial coefficients and adds the respective support bounds.
+
+For $\alpha=1,-1,i,-i$, every positive-degree coefficient in $z(Z)-\alpha$ vanishes at $Z=\alpha$. Dividing it by $Z-\alpha$ therefore gives a Laurent polynomial with the same valuation bound and support in $[-2j,2j]$. This proves the estimates for the ratios $Y/y_0$, $h/h_0$, $(1-Y^2)/(1-y_0^2)$ by factorization, hence for $D_*$. The extra primitive $J$ can lose at most $\lfloor\log_p(2j)\rfloor$ digits.
+
+\sub{After specialization}
+For $c\in-4+p\ZZ_p$ one has $t\in p\ZZ_p$. The valuation at degree $j$ for $J$ is at least
+\[
+ j-(j-1)/4-\lfloor\log_p(2j)\rfloor .
+\]
+This tends to infinity, is positive, and exceeds one for $j\ge2$ (check $j=2,3,4$ directly). Thus $J,D_*$ have integral Laurent coefficients divisible by $p$, with only the first degree in $t$ relevant modulo $p^2$. In particular $J/p$ modulo $p$ has Laurent support in $[-1,1]$. Indeed
+\[
+ z/Z=1+\tfrac t4(Z^2-Z^{-2})+O(t^2),\qquad
+ \log(Y/y_0)=\tfrac t2(Z+Z^{-1})+O(t^2).
+\]
+The corresponding first terms for $h$ and $1-Y^2$ are obtained by substituting $i/Z$ and by multiplying the latter log term by $-2y_0^2/(1-y_0^2)$, respectively. After removing the constant and taking the primitive, this gives
+\[
+ J=-\frac t2\big((d+b)(Z-Z^{-1})-id(Z+Z^{-1})\big)+O(t^2).
+\]
+
+\newpage
+\topic{05 \quad / \quad THE TWO CANCELLATIONS}{A product over roots of unity}
+Specialize to $c=\lambda$, so the power of $\kappa(c)/\kappa_*$ in (5) is one. Write $K=C/(2i)$, $R_n=\Res_{1}f^n\dl Z$. By integration by parts on the term linear in $D_*$,
+\[
+ V_r(\lambda)\equiv K\left(R_n-n^2\Res_1 f^n J\,\dl f\right)
+                      \pmod{p^{2r+2}} .                                    \tag{6}
+\]
+Indeed $\Res f^n\dd J=-n\Res f^n J\,\dl f$. Terms of order $m\ge2$ cost at least $m(r+1)-v_p(m!)\ge2r+2$. Residues are integral on the indicated integral forms, since the four roots of unity are distinct modulo $p$ and expansions at $1$ have integral coefficients. Taking residues termwise is justified by the bounds on page 5, or first by working formally at every degree in $t$.
+
+\sub{The rational term}
+The function $f$ has zeros and poles only among the fourth roots of unity, and $f(0)$ is a root of unity of order prime to $p$. Indeed $y_0(0)=i$ and $(\kappa_* A_0(0))^2=\lambda$. Write $\sigma$ for the unramified Frobenius on the coefficients, so $\sigma i=\eps i$. Factoring into a constant and powers of $1-Z/\alpha$ gives
+\[
+ \prod_{\zeta^p=1} f(\zeta Z)= f^\sigma(Z^p).
+\]
+We show $R_{pn}\equiv \eps R_n\bmod p^{2r+2}$. Put $W=Z^p$, $h_*=p^{r+1}$ and
+\[
+ a(Z)=\frac1{h_*}\left(\frac{f(Z)^{pn}}{f^\sigma(W)^n}-1\right).
+\]
+This is integral in the Gauss norm. The quotient before raising to $n$ is one modulo $p$ by the binomial theorem. Denominators can be cleared with products of $1-W/\alpha$ since each $1-Z/\alpha$ divides $1-W/\alpha^p$.
+
+Let $\Lambda a=p^{-1}\sum_\zeta a(\zeta Z)$ as a function of $W$. This operator selects powers divisible by $p$ after clearing a common denominator in $W$, hence preserves integrality. Write $e_j$ for the elementary symmetric functions in $a(\zeta Z)$. The product identity gives
+\[
+ p\Lambda a=-h_*e_2-h_*^2e_3-\cdots-h_*^{p-1}e_p,\qquad
+ 2e_2=p^2(\Lambda a)^2-p\Lambda(a^2).
+\]
+Thus $h_*\Lambda a$ is divisible by $h_*^2$. Equivalently $\Lambda(f^{pn})- (f^\sigma)^n$ is divisible by $p^{2r+2}$. The common denominator observation preserves this precision at the residue at $W=1$. Pull back $\dl W=p\,\dl Z$ near $Z=1$. Only the term $\zeta=1$ can have a pole, so the first residue equals $R_{pn}$. The second is $\eps R_n$, since $f^\sigma=f$ if $\eps=1$ and $f^\sigma(Z)=f(1/Z)$ otherwise. This proves the rational estimate.
+
+\newpage
+\topic{06 \quad / \quad THE DIGITS}{The coefficient and its average}
+By (6) and the rational estimate,
+\[
+ t_r\equiv\eps K\Res_1 f^{p^r}(J/p)\,\dl f\pmod p.                           \tag{7}
+\]
+In particular $t_r$ is integral. Modulo $p$, $(J/p)\dl f$ has only simple poles among the fourth roots, zero and infinity. Indeed $J/p$ has degrees between $-1$ and $1$ after reduction, and $f$ is regular and nonzero at zero and infinity. Thus the differential is a sum of $a_\alpha\dl(Z-\alpha)$ over the finite poles.
+
+For any rational function $g$ over the residue field,
+\[
+ \Res_1 g^p\,\dl(Z-\alpha)=\big(\Res_1 g\,\dl(Z-\alpha)\big)^p .
+\]
+For $\alpha=1$ this reads off the constant term. Otherwise expand $1/(Z-\alpha)$ in $Z-1$. Its coefficient at $pk-1$ is the $p$th power of its coefficient at $k-1$ for $k\ge1$. Applying this identity $e$ times fixes each residue separately, since all coefficients lie in $\FF_{p^e}$. The $a_\alpha$ are held fixed. This proves the period statement in (2).
+
+\sub{One average needed at five}
+Return to $p=5$. Put $\delta=c+4$ and let $\mathcal I$ act on polynomials in $\delta$ by $\mathcal I(\delta^j)=5^j/(j+1)$, i.e. formal integration from zero to five divided by five. Write $\Delta F_r=F_{r+1}-F_r$. Then
+\[
+ \begin{gathered}
+ W_r=\mathcal I V_r(c)=\tfrac15[n]\log(P_1/P_{-4}),\qquad
+ W_r\equiv V_0(1)\pmod5,\\[3pt]
+ \Delta W_r\equiv 5^{r+1}d V_0(1)\pmod{5^{r+2}}\quad(r\ge1).                \end{gathered}\tag{8}
+\]
+The first equality uses $\partial_c\log P_c=Xy/P_c$. The first congruence follows from integrality of the polynomial $V_r(c)$ and (2).
+
+\sub{Precision after averaging}
+Put $\gamma=C/(2i)$ and $R_\infty=\lim_{r\to\infty}R_{5^r}$, which exists by page 6. Since $\kappa(c)/\kappa_*=\sqrt c$ near one, we claim
+\[
+ W_r=R_\infty\,\mathcal I(\gamma c^{-dn/2})-\tfrac52 n^2t_0+O(5^{2r+2}).
+                                                                    \tag{9}
+\]
+Here $O(5^j)$ means membership in $5^j\mathbb Z_5$. The entire calculation is at five. The factor $\gamma c^{-dn/2}$ is an integral series in $\delta$, so its average is integral. This permits replacing $R_n$ by $R_\infty$.
+
+For the linear term of $\exp(nD_*)$ in (5), integrate by parts as in (6). The resulting $J$ has no constant coefficient in $\delta$. At degree $j\ge2$ the valuation after averaging is at least
+\[
+ 2r+\left\lceil j-(j-1)/4-\lfloor\log_5(2j)\rfloor-v_5(j+1)\right\rceil\ge2r+2.
+\]
+Indeed $t$ is an integral polynomial in $\delta$ without constant term. Check $2\le j\le4$ directly, and for $j\ge5$ use $\lfloor\log_5(2j)\rfloor\le j/4$, $v_5(j+1)\le j/4$. This bound tends to infinity. Terms of order at least two in the exponential start in degree two and satisfy the same estimate without the logarithmic loss by page 5. Thus only degree one of the integrated linear term matters. Its average is half its value at $\delta=5$, which by (7) is $-5n^2t_0$ modulo $5^{2r+2}$ before halving. This proves (9).
+
+\newpage
+\topic{07 \quad / \quad ALL WORDS}{A sharp law for the full cycle count}
+\sub{Theorem 2}
+Let $v=V_0(1)$, $t_0=(V_1(1)-v)/5$. For all $r\ge0$,
+\[
+ \boxed{\displaystyle W_{r+2}-6W_{r+1}+5W_r\equiv
+ -\tfrac12 t_0\,5^{2r+2}\pmod{5^{2r+3}}.}                                  \tag{10}
+\]
+For $\gcd(a,b)=1$, $W_r$ counts all primitive cycles of length $(a+b)5^r$ and weight $b5^r$ retaining the entire power of five in $2^{(a+b)5^r}-3^{b5^r}$. We first prove the arithmetic statement without the coprimality restriction.
+
+\sub{The averaged exponential}
+Expand $c^{-dn/2}=\exp(-(dn/2)\log c)$ in (9), where $\log c=\log(1-5)+\log(1-\delta/4)$. Then
+\[
+ W_r=\alpha+\beta n-\tfrac52 t_0 n^2+O(5^{2r+2}),\qquad
+ \alpha=R_\infty\mathcal I(\gamma),\quad
+ \beta=-\tfrac d2 R_\infty\mathcal I(\gamma\log c).
+\]
+Give a term at $\delta^j$ weight equal to its coefficient valuation plus $3j/4$. Minimum weights add as lower bounds under multiplication, and averaging adds $j-v_5(j+1)\ge3j/4$ to the original valuation. Each term of $\log c$ has weight at least $3/4$ since $v_5(j)\le(j-1)/4$ for $j\ge1$. At exponential order $m\ge2$ the average therefore has valuation at least $\lceil mr+3m/4-(m-1)/4\rceil\ge2r+2$.
+
+One has $\gamma(0)R_\infty\equiv v\bmod5$ at $\delta=0$ by (5) and (2). In $\mathcal I(\gamma\log c)$ only the constant coefficient of $\gamma$ times $-5-\delta/4$ matters modulo $25$. Indeed the neglected degrees $j\ge2$ have valuation at least $j-\lfloor\log_5 j\rfloor-v_5(j+1)\ge2$ after averaging, and $\log(1-5)\equiv-5\bmod25$. Thus $\beta\equiv5dv/4\bmod25$, proving (8) for $r\ge1$. The operator in (10) kills $1,n$ and multiplies $n^2$ by $625-150+5=480$. At the oldest level the error is multiplied by five. Since $480/5\equiv1\bmod5$, (10) follows.
+
+\sub{Why the count is unrestricted}
+The trace calculation on page 9 gives $W_r=(B_r-v_0)/((a+b)n)$. When $\gcd(a,b)=1$, any proper repetition has multiplicity a positive power of five. Its shorter word already acts by translation modulo five because its counts are the same seed scaled by a power of five. Repetition makes the translation zero. Thus every word with nonzero displacement is primitive, and retaining the full power of five is equivalent to nonzero displacement. Divide by the length for rotations. At $(a,b)=(2,3)$ the difference $32^n-27^n$ has valuation $r+1$ by binomial expansion at each step. Here $t_0\equiv3$, giving the first assertion of page 1.
+
+\newpage
+\topic{08 \quad / \quad THE RAW COUNT}{From the trace to three consecutive levels}
+
+\sub{Eliminating the other coefficient}
+Put $T=4U+V=5v_0-B$. Each word counted in $B$ acts modulo five by translation, fixing all five points if the displacement is zero, otherwise none. By the trace expansion of $-\log\det(I-M)$ on page 2, removing the constant representation gives
+\[
+ [n](-\log P_1)=T/((a+b)n).
+\]
+Also $P_{-4}(x^2,y)=\prod_{\alpha^4=1}(1-\alpha x-\alpha^2 y)$, so $[n](-\log P_{-4})=4B/((a+b)n)$. Thus with $Q_r=(a+b)W_r$,
+\[
+ T=4B-5nQ_r,\qquad U=B-V/4-5nQ_r/4.                                      \tag{11}
+\]
+For use below, $\Delta B_r$ is divisible by $5^{3r+3}$. Indeed in $B_{r+1}/B_r$ put $N=5n$ and cancel all multiples of five. Pair $j$ with $bN-j$ over the remaining indices $0<j<bN$. A pair contributes $1+a(a+b)N^2/(j(bN-j))$. The sum of these reciprocals over the pairs vanishes modulo $N$ since it is $-b/2$ times the sum of inverse squares of units modulo $N$, invariant under multiplying the units by two. The binomial estimate follows.
+
+\sub{The full count when the seed is not coprime}
+For completeness, let $W_r(a,b)$ denote the auxiliary average. For arbitrary admissible seeds the primitive count retaining the entire power of five is
+\[
+ \sum_{\substack{k\mid\gcd(a,b),\ 5\nmid k\\4\mid(a+2b)/k}}
+    \frac{\mu(k)}{k}\,W_r(a/k,b/k).
+\]
+Indeed apply M\"obius inversion to words with nonzero displacement, summing over possible repetition factors before dividing by length. A shorter word with multiplier different from one has zero displacement after repetition, by geometric summation since the full multiplier is one. A translation retains nonzero displacement exactly for multiplicities prime to five. These two tests give the restrictions in the sum, so the digit law (10) also transfers by linearity.
+
+\sub{Counting without replacement}
+Substituting (1) and collecting terms gives $20H_r=R(B,U,V)$ where
+\[
+\begin{aligned}
+ R={}&B^4-6B^3+15B^2-30B-4B(2U^2+UV+2V^2)\\
+     &+4\sum_{j=0}^4 U^j V^{4-j}-16U^3-12U^2V+12UV^2+16V^3\\
+     &+40U^2+20UV+40V^2.
+\end{aligned}
+\]
+This is a finite expansion over $5^3$ choices of residues with the last determined by the first three. In particular $R\equiv B^4-B^3+2Bw^2+4w^3+4w^4\bmod5$ with $w=U-V$.
+
+\newpage
+\topic{09 \quad / \quad THE BLOCK CONSTRUCTION}{A formula for the first surviving digit}
+\sub{Theorem 3}
+For the cycles on page 2 put $B_*=\binom{a+b}{b}$, $v=V_0(1)$, $Q_*=(a+b)v$, $t_0=(V_1(1)-v)/5$. Within this page's digit formulas write $B$ for $B_*$ modulo five. For every $r\ge1$ the quotient
+\[
+ \eta_r=\frac{H_{r+2}-6H_{r+1}+5H_r}{5^{2r+2}}
+\]
+is an integer with first digit
+\[
+ \boxed{\eta_r\equiv v(B^2-2B-Bv+v^2)t_0+Q_*dB^2(B+1)+Q_*^2B(B+1)\pmod5.}  \tag{12}
+\]
+\sub{Proof}
+Use $B_r,V_r(1),Q_r$ at each level and expand $R(B_r,B_r-V_r/4-zQ_r/4,V_r)$ as a polynomial in $z$, suppressing the argument $1$. Call its coefficients $A_r,L_r,M_r,\ldots$ in ascending order. By (11), $20H_r=A_r+5nL_r+(5n)^2M_r+\cdots$. Direct differentiation of $R$ at $U=B_r-V_r/4$ gives
+\[
+ 5\mid A_V,\qquad
+ \frac{A_V}5\equiv v(B^2-2B-Bv+v^2),\quad L_Q\equiv B^2(B+1),\quad
+ M_r\equiv -Q_*^2 B(B+1)\pmod5.
+\]
+Here the subscripts $V,Q$ denote partial derivatives of the coefficient polynomials. By (2), (8) and the binomial estimate,
+\[
+ \frac{\Delta A_r}{5^{2r+2}}\equiv\frac{A_V}{5}t_0,\qquad
+ \frac{\Delta L_r}{5^{r+1}}\equiv L_Q dQ_* \pmod5.
+\]
+All quadratic errors in the first expansion vanish at this precision since $r\ge1$.
+
+Apply the operator $F_{r+2}-6F_{r+1}+5F_r=\Delta F_{r+1}-5\Delta F_r$ to $20H_r$ and divide by $5^{2r+3}$. Modulo five the contributions are $-\Delta A_r/5^{2r+2}$, $-\Delta L_r/5^{r+1}$ and $M_r$. Indeed the middle numerator before division is $25n(5\Delta L_{r+1}-\Delta L_r)$ and the quadratic term has multiplier $5$ modulo $25$ after factoring out $(5n)^2$. Higher terms vanish. Dividing by four proves (12).
+
+\sub{Checking the examples}
+For $D'=dn$, $B'=bn$, put $k=D'-j$, $h=(B'-D')/2+j$. Geometric expansion gives
+\[
+ V_r(c)=\sum_{0\le j<D'/2,\ h\ge0}
+  (-c)^{D'-1-2j}\binom{k-1}{j}\binom{2k+h-1}{h}.
+\]
+For $(a,b)=(2,3)$ this gives $v=2$, $t_0\equiv3$, $B\equiv Q_*\equiv0\bmod5$, hence digit $4$. For $(2,5)$ the cycles are negative and the digit is also $4$. At $(2,1)$ it vanishes, so (12) forces at least one further power of five in that family.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Seed $(a,b)$ & Sign & $B\bmod5$ & $v\bmod5$ & $t_0\bmod5$ & $Q_*\bmod5$ & $\eta_r\bmod5$\\
+\midrule
+$(2,1)$ & positive & 3 & 1 & 4 & 3 & 0\\
+$(2,3)$ & positive & 0 & 2 & 3 & 0 & 4\\
+$(2,5)$ & negative & 1 & 3 & 2 & 1 & 4\\
+$(6,1)$ & positive & 2 & 1 & 3 & 2 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
