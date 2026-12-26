@@ -1,0 +1,5 @@
+Period 25: 511335 rooted, 10 repeated, 20453 cycles.
+Cycles retaining two, one, or zero factors of five: 105182 20453 5115
+Primitive counts modulo 3125, r = 0 through 4: [0, 1703, 2546, 726, 2626]
+r = 1, three-level difference modulo 3125 = 215
+r = 2, three-level difference modulo 3125 = 1625
