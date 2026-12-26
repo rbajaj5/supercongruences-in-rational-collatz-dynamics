@@ -1,14 +1,27 @@
 # Supercongruences in rational Collatz dynamics
 
+Two papers study how powers of a prime appear in counts of primitive rational Collatz cycles. They use the same shortcut map and count each cycle once up to rotation.
+
+| Study | What is fixed? | What is counted? |
+|---|---|---|
+| [I. Prescribed visits](paper/supercongruences.pdf) | Visit counts on a residue graph | Cycles grouped by a valuation, summed across weights |
+| [II. Denominator retention](cycle-counts/) · [PDF](cycle-counts/paper/Cycle-Count-Supercongruences.pdf) | Period and number of odd steps | All positive cycles at that weight retaining the full power of five, plus a separate twelve-block count |
+
+**New in Paper II.** Of the 130,750 primitive cycles of period 25 with 15 odd steps, 105,182 keep both factors of five in their reduced denominator. The [proposed congruence](cycle-counts/) relates this count to those at periods 5 and 125 and continues at every power of five. A [separate experiment](cycle-counts/experiments/OneFive.md) shows what changes when exactly one factor cancels.
+
+Run `python3 -m unittest discover -v` for Paper I and `python3 cycle-counts/verify.py` for Paper II. Both use only the Python standard library.
+
+## Paper I · Prescribed visits to a residue graph
+
 [Read the paper (PDF)](paper/supercongruences.pdf) · [LaTeX source](paper/supercongruences.tex) · [Exact counter](cycles.py) · [Independent walk counts](tests/walk_dp.py)
 
 **Research draft · 25 December 2026.** A prime can divide the number of rational Collatz cycles in a family even when it divides none of the individual counts at fixed weight. We give sharp bounds for this cancellation in families defined by visits to a residue graph.
 
 The paper uses the shortcut map, which sends a rational with odd denominator to $x/2$ when its reduced numerator is even and to $(3x+1)/2$ otherwise. A cycle is primitive if its parity word has no shorter period. We count each cycle once up to rotation.
 
-**Status.** This AI-assisted draft has not been externally refereed or formalized. The tests verify finite examples. No claim of priority or resolution of the integer Collatz conjecture is made.
+**Status.** Both papers are AI-assisted research drafts awaiting external review and formal verification. The tests verify finite examples. No claim of priority or resolution of the integer Collatz conjecture is made.
 
-## A small example
+### A small example
 
 A length-145 parity word describes a walk under the two shortcut branches modulo five. Require the even branch at residue 2 and prescribe 50, 5, 5, 5 and 80 departures at residues 0, 1, 2, 3 and 4 respectively. Count primitive words once up to rotation.
 
@@ -22,7 +35,7 @@ A length-145 parity word describes a walk under the two shortcut branches modulo
 
 The count at each weight is a unit modulo five. Their sum is divisible by 25 and fails divisibility by 125. For every cycle in the table, the return fraction loses its full factor of five. These are two distinct facts about the count and about individual fractions.
 
-## Main statements
+### Main statements
 
 For a period $n$ and number $k$ of odd steps set $D=2^n-3^k$. The family in Section 2 prescribes a closed auxiliary walk modulo $p^h$ and scales the visit counts by $p^r$. Its hypotheses include graphs for every power of 5 and 7. Let $S_j$ count primitive cycles in this family with $v_p(D)=h+j$.
 
@@ -34,7 +47,7 @@ Equation (6) gives the equivalent supercongruence between successive levels of t
 
 The statement concerns a selected class of rational cycles. The congruence sums over weights. No conclusion that the reduced denominator is one follows. The auxiliary residue walk need not be the rational orbit reduced modulo the chosen prime power.
 
-## Reproduce
+### Reproduce Paper I
 
 Use Python 3.10 or newer. The standard library suffices. The first command runs the tests and compares all five saved examples against fresh output. From the repository root run
 
@@ -69,7 +82,7 @@ pdflatex -halt-on-error supercongruences.tex
 pdflatex -halt-on-error supercongruences.tex
 ```
 
-## Where the question came from
+### Where the question came from
 
 [Plasma AI’s L14497](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/models_computation/tao_power_rate/L14497_zero_classes_for_cycle_divisors/_index.md) studies a common divisor of the return numerator and difference. [L14456](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/g0_cycles/L14456_critical_products_and_cancellation/_index.md) motivates testing the critical weight. The paper treats a separate positive family. It does not extend the size range of Plasma’s divisor construction or improve their general denominator bound.
 
@@ -81,4 +94,6 @@ For a reproducible citation, include the Git commit of the version used. The [re
 
 > *Supercongruences in rational Collatz dynamics*. Research draft, 25 December 2026. GitHub repository `rbajaj5/supercongruences-in-rational-collatz-dynamics`.
 
-Corrections are welcome in [Issues](https://github.com/rbajaj5/supercongruences-in-rational-collatz-dynamics/issues). For mathematical comments, include a page and equation number. For a computational discrepancy, include the exact command and Python version.
+> *A supercongruence for rational Collatz cycle counts*. Research draft, 25 December 2026. [Paper II](cycle-counts/) in the same repository.
+
+Corrections are welcome in [Issues](https://github.com/rbajaj5/supercongruences-in-rational-collatz-dynamics/issues). For mathematical comments, include the paper number, page and equation. For a computational discrepancy, include the exact command and Python version.
