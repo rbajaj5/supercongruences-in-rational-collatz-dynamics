@@ -1,0 +1,9 @@
+r=2, seed (2, 1), positive, digits (V,W,H) = (4, 1, 0)
+r=2, seed (2, 3), positive, digits (V,W,H) = (3, 2, 4)
+r=2, seed (2, 5), negative, digits (V,W,H) = (2, 3, 4)
+75 seeds, 291 exact word distributions.
+V and W increments checked from r=1 onward: 153 and 153.
+r=1, 75 raw H comparisons, digit frequencies 0..4: [36, 11, 7, 5, 16]
+r=2, 3 raw H comparisons, digit frequencies 0..4: [1, 0, 0, 0, 2]
+Raw H comparisons by sign of the three cycle families: {'positive': 37, 'negative': 41, 'mixed': 0}
+All exact checks passed. These finite tests do not prove the all-scale formulas.

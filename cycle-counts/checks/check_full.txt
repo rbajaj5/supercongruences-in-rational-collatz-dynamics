@@ -1,0 +1,4 @@
+W0, W1, W2 modulo 3125: 2 2057 232
+36 small primitive counts verified using unreduced numerators and gcd.
+72 primitive digit checks including noncoprime seeds: [(0, 18), (1, 8), (2, 12), (3, 10), (4, 24)]
+25-bit words: 3268760 nonzero numerator mod 5: 2629550 classes: 105182

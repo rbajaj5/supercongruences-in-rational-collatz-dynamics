@@ -1,0 +1,14 @@
+sharp counts nonzero digits. changed counts seeds with distinct first two digits.
+ p  e size high seeds sharp changed   digits for d=b=1
+ 5 +1   10    5    50   155       0   [4, 4, 4, 4, 4]
+ 7 -1    8    5    32   143      30   [4, 5, 4, 5, 4]
+11 -1    8    4    32   126      30   [10, 4, 10, 4]
+13 +1    8    4    32   120       0   [7, 7, 7, 7]
+17 +1   10    3    50   147       0   [8, 8, 8]
+19 -1   10    3    50   144      47   [6, 14, 6]
+23 -1    6    3    18    50      18   [11, 2, 11]
+29 +1    4    3     8    24       0   [27, 27, 27]
+31 -1    4    3     8    24       8   [12, 14, 12]
+22500 direct coefficients and 280 prime/seed combinations checked.
+1068 divisibility tests (933 exact valuations), 648 digit comparisons passed.
+Direct at p=7, d=b=1: V0,V1,V2 = 1,419,1296 mod 2401. Digits 4,5 are not opposite.
