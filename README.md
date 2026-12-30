@@ -7,7 +7,9 @@ Two papers study how powers of a prime appear in counts of primitive rational Co
 | [I. Prescribed visits](paper/supercongruences.pdf) | Visit counts on a residue graph | Cycles grouped by a valuation, summed across weights |
 | [II. Denominator retention](cycle-counts/) · [PDF](cycle-counts/paper/Cycle-Count-Supercongruences.pdf) | Period and number of odd steps | All positive cycles at that weight retaining the full power of five, plus a separate twelve-block count |
 
-**New in Paper II.** Of the 130,750 primitive cycles of period 25 with 15 odd steps, 105,182 keep both factors of five in their reduced denominator. The [proposed congruence](cycle-counts/) relates this count to those at periods 5 and 125 and continues at every power of five. A [separate experiment](cycle-counts/experiments/OneFive.md) shows what changes when exactly one factor cancels.
+**New in Paper II.** Of the 130,750 primitive cycles of period 25 with 15 odd steps, 105,182 keep both factors of five in their reduced denominator. The [proposed congruence](cycle-counts/) relates this count to those at periods 5 and 125 and continues at every power of five.
+
+**Exactly one five cancels.** The other count starts at 20,453 for period 25. A [separate proof draft](cycle-counts/OneLaw.md) derives the three-level law for this family at every $r\ge1$: valuation $2r-1$, leading digit $3$. See the [original experiment](cycle-counts/experiments/OneFive.md) and [finite checks](cycle-counts/experiments/check_one_law.txt).
 
 [The second digit of the twelve-block count](cycle-counts/BlockDigits.md) is a follow-up proof draft. It uses cyclic averaging to derive a two-digit law for Paper II's block construction, including the exceptional first level at seed $(2,1)$.
 

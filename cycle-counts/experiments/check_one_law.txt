@@ -1,0 +1,12 @@
+Determinants: 5 and 25 states, 26 x 26 exact grid.
+Modulo 5^8: r, E_r, W_(r-1), J_(r-1), binomial term
+1 20453 2 390624 263125
+2 277546 105182 56268 171875
+3 88226 278357 271658 0
+4 149501 335482 241608 0
+5 340251 324232 150733 0
+6 356501 267982 8858 0
+r = 1 valuation 1 digit 4 - 1 = 3
+r = 2 valuation 3 digit 4 - 1 = 3
+r = 3 valuation 5 digit 4 - 1 = 3
+r = 4 valuation 7 digit 4 - 1 = 3

@@ -26,6 +26,14 @@ There are $\binom{25}{15}=3{,}268{,}760$ parity words. Ten repeat a five-letter 
 
 The last row permits other prime factors in the denominator. The [modulo 25 experiment](experiments/OneFive.md) checks the split by two independent methods and shows why applying the same congruence to the middle row fails. That experiment is separate from the paper.
 
+**Follow-up: [Exactly one five cancels](OneLaw.md).** For the middle row, write $E_r$ for the count at level $r$. The new proof draft gives a different law for every $r\ge1$:
+
+$$
+E_{r+2}-6E_{r+1}+5E_r\equiv 3\cdot5^{2r-1}\pmod{5^{2r}}.
+$$
+
+A cyclic projection selects a block of coefficients from the 25-state determinant. Its leading digit is 4; removing repeated words subtracts 1. The [saved checks](experiments/check_one_law.txt) show the two contributions separately.
+
 ## What changes from Paper I
 
 [Paper I](../paper/supercongruences.pdf) fixes a pattern of visits to residues and sums counts across several weights. Here a word contributes to $W_r$ exactly when its displacement from zero is nonzero modulo five. This condition rules out repetitions for the seed $(2,3)$, so a single fixed-weight coefficient counts every eligible cycle after division by the length. The more general formula on page 9 includes the correction for other seeds.
@@ -65,6 +73,7 @@ The runner checks each script’s assertions and compares its output with the ad
 | [check_coefficients.py](checks/check_coefficients.py) | 22,500 direct coefficients, 1,068 divisibility checks and 648 comparisons of digits |
 | [check_one_five.py](experiments/check_one_five.py) | An independent 25-state calculation for the experiment, with a second enumeration of all 25 residues at period 25 |
 | [check_second_digit.py](checks/check_second_digit.py) | Compares direct and coefficient counts for 12 seeds and checks the second digit of the twelve-block law |
+| [check_one_law.py](experiments/check_one_law.py) | Exact determinant interpolation, six levels of one-cancellation counts and four three-level differences |
 
 To rebuild with TeX Live, run
 
@@ -76,4 +85,4 @@ pdflatex -halt-on-error Cycle-Count-Supercongruences.tex
 
 **Review status.** The AI-assisted proof draft has received no external peer review or formal verification. The finite computations are checks of the formulas. No priority claim is made. For corrections, please cite the paper number, commit, page and equation, or provide a reproducing command.
 
-**Follow-up proof draft:** [The second digit](BlockDigits.md) derives a formula for $\eta_r\bmod25$ from Paper II, stable from $r=2$. For $(2,1)$ the residues start $0,20,20,20,20$; the initial exception matters. This does not settle the separate all-scale law for exactly one cancelled factor.
+**Other follow-up proof draft:** [The second digit](BlockDigits.md) derives a formula for $\eta_r\bmod25$ from Paper II, stable from $r=2$. For $(2,1)$ the residues start $0,20,20,20,20$; the initial exception matters. This concerns the twelve-block construction, not the unrestricted count $E_r$.

@@ -30,6 +30,6 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions for these checks.")
     for path in ("checks/check_full.py", "checks/check_counts.py",
                  "checks/check_coefficients.py", "experiments/check_one_five.py",
-                 "checks/check_second_digit.py"):
+                 "checks/check_second_digit.py", "experiments/check_one_law.py"):
         verify(path)
-    print("All five outputs match the saved results.")
+    print("All six outputs match the saved results.")

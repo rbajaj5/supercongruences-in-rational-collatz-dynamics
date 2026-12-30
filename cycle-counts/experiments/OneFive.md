@@ -37,4 +37,6 @@ $$
 25 E_r = 5 C_5(r) - C_{25}(r) - 5 W_{r-1}.
 $$
 
-This isolates the extra determinant and the repetition term that an extension of the paper would need to control. The two observed three-level differences at $r=1,2$ are $215,1625$ modulo 3125. Their valuations are $1,3$, both with leading digit $3$. Whether that pattern persists is open here.
+The two observed three-level differences at $r=1,2$ are $215,1625$ modulo 3125. Their valuations are $1,3$, both with leading digit $3$.
+
+**Follow-up:** The [all-scale proof draft](../OneLaw.md) treats the extra determinant and repetition term separately. It derives $(\mathcal L E)_r\equiv3\cdot 5^{2r-1}\pmod{5^{2r}}$ for $r\ge1$. The [coefficient checker](check_one_law.py) extends these finite tests to differences at $r=3,4$.
