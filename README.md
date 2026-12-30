@@ -9,6 +9,8 @@ Two papers study how powers of a prime appear in counts of primitive rational Co
 
 **New in Paper II.** Of the 130,750 primitive cycles of period 25 with 15 odd steps, 105,182 keep both factors of five in their reduced denominator. The [proposed congruence](cycle-counts/) relates this count to those at periods 5 and 125 and continues at every power of five. A [separate experiment](cycle-counts/experiments/OneFive.md) shows what changes when exactly one factor cancels.
 
+[The second digit of the twelve-block count](cycle-counts/BlockDigits.md) is a follow-up proof draft. It uses cyclic averaging to derive a two-digit law for Paper II's block construction, including the exceptional first level at seed $(2,1)$.
+
 Run `python3 -m unittest discover -v` for Paper I and `python3 cycle-counts/verify.py` for Paper II. Both use only the Python standard library.
 
 ## Paper I · Prescribed visits to a residue graph

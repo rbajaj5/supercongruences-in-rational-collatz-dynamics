@@ -64,6 +64,7 @@ The runner checks each script’s assertions and compares its output with the ad
 | [check_counts.py](checks/check_counts.py) | Exact word distributions, 78 block-count comparisons and the first three displayed block residues |
 | [check_coefficients.py](checks/check_coefficients.py) | 22,500 direct coefficients, 1,068 divisibility checks and 648 comparisons of digits |
 | [check_one_five.py](experiments/check_one_five.py) | An independent 25-state calculation for the experiment, with a second enumeration of all 25 residues at period 25 |
+| [check_second_digit.py](checks/check_second_digit.py) | Compares direct and coefficient counts for 12 seeds and checks the second digit of the twelve-block law |
 
 To rebuild with TeX Live, run
 
@@ -75,4 +76,4 @@ pdflatex -halt-on-error Cycle-Count-Supercongruences.tex
 
 **Review status.** The AI-assisted proof draft has received no external peer review or formal verification. The finite computations are checks of the formulas. No priority claim is made. For corrections, please cite the paper number, commit, page and equation, or provide a reproducing command.
 
-Two open questions for this project are to determine the all-scale law for exactly one cancelled factor and to compute the next digit when the first digit of the block count vanishes, as it does at seed $(2,1)$.
+**Follow-up proof draft:** [The second digit](BlockDigits.md) derives a formula for $\eta_r\bmod25$ from Paper II, stable from $r=2$. For $(2,1)$ the residues start $0,20,20,20,20$; the initial exception matters. This does not settle the separate all-scale law for exactly one cancelled factor.
